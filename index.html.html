@@ -1,0 +1,132 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi Monita ❤️</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff8fab, #ffc2d1);
+            text-align: center;
+            overflow: hidden;
+        }
+
+        h1 {
+            color: #b00020;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            padding: 0 10px;
+            z-index: 10;
+            position: relative;
+        }
+
+        .gif-pregunta {
+            width: 250px;
+            margin-bottom: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border: none;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: all 0.3s ease; 
+            z-index: 100;
+        }
+
+        #btn-si {
+            background-color: #ff477e;
+            color: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transform-origin: center;
+        }
+
+        #btn-no {
+            background-color: #d90429;
+            color: white;
+            position: fixed;
+        }
+
+        .gif-respuesta {
+            width: 300px;
+            margin-top: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>¿Quieres ser mi San Valentín? ❤️</h1>
+
+    <!-- GIF debajo de la pregunta -->
+    <img class="gif-pregunta" 
+    src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHNkN2VkMXZhaGhqNmF6ZDBwNDE1Z3Z2dmhkdGZ4OWFnOTlkaGM1ZCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/wPf5MuOFHkURrfNQ3p/giphy.gif">
+
+    <div class="container">
+        <button id="btn-si" onclick="aceptar()">¡SÍ!</button>
+    </div>
+
+    <button id="btn-no" onmouseover="huir()" ontouchstart="huir()">No</button>
+
+    <script>
+        let scaleFactor = 1;
+
+        function huir() {
+            const btnNo = document.getElementById('btn-no');
+            const width = window.innerWidth - 100;
+            const height = window.innerHeight - 100;
+            const newX = Math.random() * width;
+            const newY = Math.random() * height;
+            btnNo.style.left = newX + "px";
+            btnNo.style.top = newY + "px";
+
+            scaleFactor += 0.3;
+            const btnSi = document.getElementById('btn-si');
+            btnSi.style.transform = `scale(${scaleFactor})`;
+
+            if (scaleFactor > 2.5) {
+                btnSi.innerText = "¡YA PO DI QUE SÍ! 😠❤️";
+            }
+        }
+
+        function aceptar() {
+            document.body.innerHTML = `
+                <h1>Sabía que dirías que sí mi monita  😍❤️</h1>
+                <img class="gif-respuesta"
+                src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExa2E1YmxlY21sNTE1bGc1eDBkemcxZnZ1bWd4eHRneDRzODRxbmk0YiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ZjklR4WzD8gc2RgK4F/giphy.gif">
+                <p style="font-size:1.3rem; margin-top:20px;">
+                Nos vemos el sábado después de tu turno 💕  
+                Te amooooooo mucho mi potona jiji ❤️
+                </p>
+            `;
+        }
+
+        window.onload = function() {
+             const btnNo = document.getElementById('btn-no');
+             btnNo.style.left = (window.innerWidth / 2 + 100) + "px";
+             btnNo.style.top = (window.innerHeight / 2 ) + "px";
+        };
+    </script>
+
+</body>
+</html>
